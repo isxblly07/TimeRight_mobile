@@ -1,14 +1,16 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Platform, StatusBar } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Colors, Spacing, Typography, Radius, Shadow } from '../theme';
 
+const TOP_PAD = Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 12 : 56;
+
 const menuItems = [
   { icon: 'person-outline', label: 'Dados Pessoais', screen: 'EditProfile', color: Colors.lilac },
   { icon: 'payment', label: 'Formas de Pagamento', screen: 'Payment', color: Colors.blue },
-  { icon: 'location-on', label: 'Endereços', screen: 'Settings', color: Colors.mint },
-  { icon: 'tune', label: 'Preferências', screen: 'Settings', color: '#FFD9A0' },
+  { icon: 'history', label: 'Histórico', screen: 'History', color: Colors.mint },
+  { icon: 'location-on', label: 'Endereços', screen: 'Settings', color: '#FFD9A0' },
   { icon: 'notifications-none', label: 'Notificações', screen: 'Notifications', color: Colors.lilac },
   { icon: 'help-outline', label: 'Ajuda & Suporte', screen: 'Support', color: Colors.blue },
   { icon: 'settings', label: 'Configurações', screen: 'Settings', color: Colors.gray },
@@ -71,7 +73,7 @@ export default function ProfileScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  header: { padding: Spacing.lg, paddingTop: 56, alignItems: 'center', paddingBottom: Spacing.xl },
+  header: { padding: Spacing.lg, paddingTop: TOP_PAD, alignItems: 'center', paddingBottom: Spacing.xl },
   avatarWrap: { position: 'relative', marginBottom: Spacing.md },
   avatar: { width: 90, height: 90, borderRadius: 45, borderWidth: 3, borderColor: Colors.white },
   editAvatarBtn: { position: 'absolute', bottom: 0, right: 0, width: 28, height: 28, borderRadius: 14, backgroundColor: Colors.lilac, alignItems: 'center', justifyContent: 'center' },

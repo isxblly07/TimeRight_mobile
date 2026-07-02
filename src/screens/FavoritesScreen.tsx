@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, FlatList } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Platform, StatusBar } from 'react-native';
 import { Colors, Spacing, Typography } from '../theme';
 import { ProfessionalCard } from '../components/Cards';
 import { EmptyState } from '../components/Feedback';
 import { mockProfessionals } from '../data/mockData';
+
+const TOP_PAD = Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 12 : 56;
 
 export default function FavoritesScreen({ navigation }: any) {
   const [favorites, setFavorites] = useState(['1', '4']);
@@ -47,6 +49,6 @@ export default function FavoritesScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  header: { padding: Spacing.lg, paddingTop: 56 },
+  header: { padding: Spacing.lg, paddingTop: TOP_PAD },
   list: { padding: Spacing.lg, paddingTop: 0 },
 });

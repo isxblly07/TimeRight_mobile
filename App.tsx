@@ -34,7 +34,7 @@ export default function App() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <NavigationContainer>
-          <StatusBar style="dark" backgroundColor={Colors.background} />
+          <StatusBar style="dark" />
           <RootNavigator />
         </NavigationContainer>
       </SafeAreaProvider>

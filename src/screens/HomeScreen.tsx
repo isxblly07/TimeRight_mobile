@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, FlatList } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Platform, StatusBar } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Colors, Spacing, Typography, Radius, Shadow } from '../theme';
 import { SearchInput } from '../components/Input';
 import { ProfessionalCard, SkeletonCard } from '../components/Cards';
 import { mockProfessionals, mockServices, mockAppointments, categories } from '../data/mockData';
+
+const TOP_PAD = Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 12 : 56;
 
 export default function HomeScreen({ navigation }: any) {
   const [search, setSearch] = useState('');
@@ -17,7 +19,7 @@ export default function HomeScreen({ navigation }: any) {
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       {/* Header */}
-      <LinearGradient colors={['#F3EEF8', '#FAFAFA']} style={styles.headerGrad}>
+      <LinearGradient colors={['#F3EEF8', '#FAFAFA']} style={[styles.headerGrad, { paddingTop: TOP_PAD }]}>
         <View style={styles.headerRow}>
           <View>
             <Text style={[Typography.body, { color: Colors.textSecondary }]}>Olá, bem-vindo 👋</Text>
@@ -145,7 +147,7 @@ export default function HomeScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  headerGrad: { padding: Spacing.lg, paddingTop: 56, paddingBottom: Spacing.lg },
+  headerGrad: { padding: Spacing.lg, paddingBottom: Spacing.lg },
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: Spacing.md },
   notifBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: Colors.white, alignItems: 'center', justifyContent: 'center', ...Shadow.card },
   notifDot: { position: 'absolute', top: 10, right: 10, width: 8, height: 8, borderRadius: 4, backgroundColor: Colors.lilac },

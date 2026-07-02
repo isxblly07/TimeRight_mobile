@@ -48,7 +48,6 @@ export default function ChooseDateScreen({ navigation, route }: any) {
             textDayHeaderFontFamily: 'Poppins_500Medium',
             textDayFontSize: 14,
             textMonthFontSize: 16,
-            borderRadius: 16,
           }}
           style={styles.calendar}
         />

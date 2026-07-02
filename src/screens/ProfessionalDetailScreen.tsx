@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Image, TouchableOpacity, Platform, StatusBar } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Colors, Spacing, Typography, Radius, Shadow } from '../theme';
 import { Button } from '../components/Button';
 import { mockServices } from '../data/mockData';
+
+const TOP_PAD = Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) : 44;
 
 export default function ProfessionalDetailScreen({ navigation, route }: any) {
   const { professional } = route.params;
@@ -81,9 +83,9 @@ export default function ProfessionalDetailScreen({ navigation, route }: any) {
 }
 
 const styles = StyleSheet.create({
-  hero: { paddingTop: 56, paddingBottom: 32, alignItems: 'center' },
-  backBtn: { position: 'absolute', top: 56, left: 20, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
-  favBtn: { position: 'absolute', top: 56, right: 20, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
+  hero: { paddingTop: TOP_PAD + 12, paddingBottom: 32, alignItems: 'center' },
+  backBtn: { position: 'absolute', top: TOP_PAD + 12, left: 20, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
+  favBtn: { position: 'absolute', top: TOP_PAD + 12, right: 20, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
   avatar: { width: 100, height: 100, borderRadius: 50, borderWidth: 3, borderColor: Colors.white },
   ratingRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   content: { padding: Spacing.lg },

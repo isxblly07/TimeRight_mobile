@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Platform, StatusBar } from 'react-native';
 import { Colors, Spacing, Typography, Radius } from '../theme';
 import { AppointmentCard } from '../components/Cards';
 import { EmptyState } from '../components/Feedback';
 import { mockAppointments } from '../data/mockData';
+
+const TOP_PAD = Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 12 : 56;
 
 const tabs = ['Próximos', 'Concluídos', 'Cancelados'];
 const statusMap: any = { 'Próximos': 'upcoming', 'Concluídos': 'completed', 'Cancelados': 'cancelled' };
@@ -55,7 +57,7 @@ export default function AppointmentsScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  header: { padding: Spacing.lg, paddingTop: 56, paddingBottom: Spacing.md },
+  header: { padding: Spacing.lg, paddingTop: TOP_PAD, paddingBottom: Spacing.md },
   tabs: { flexDirection: 'row', paddingHorizontal: Spacing.lg, marginBottom: Spacing.md, gap: 8 },
   tab: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: Radius.full, backgroundColor: Colors.white, borderWidth: 1.5, borderColor: Colors.border },
   tabActive: { backgroundColor: Colors.lilac, borderColor: Colors.lilac },
